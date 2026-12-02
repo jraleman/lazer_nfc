@@ -9,6 +9,7 @@ const MemoryBot = preload("res://games/lazer_nfc/arena/memory_bot.gd")
 const LabSparks = preload("res://games/lazer_nfc/arena/lab_sparks.gd")
 const MeshBuilder = preload("res://games/lazer_nfc/arena/lab_mesh.gd")
 const Readout = preload("res://games/lazer_nfc/ui/lab_readout.gd")
+const BENCH_PRINT := preload("res://games/lazer_nfc/assets/visual/bench_circuit.svg")
 const STATES: Array[StringName] = [
 	&"READY", &"ROUND_START", &"SHOWING", &"SHOW_END", &"AWAITING",
 	&"RECALL_GAP", &"ROUND_WON", &"RUN_OVER",
@@ -452,18 +453,7 @@ func _draw() -> void:
 	if _back_panel == null or size.x <= 0.0 or size.y <= 0.0:
 		return
 	draw_style_box(_back_panel, Rect2(Vector2.ZERO, size))
-	var center := _stage_rect.get_center()
-	var spread := Vector2(minf(size.x * 0.43, _stage_rect.size.y * 0.93),
-		_stage_rect.size.y * 0.39)
-	var backdrop := PackedVector2Array()
-	for point in 64:
-		var angle := TAU * float(point) / 64.0
-		backdrop.append(center + Vector2(cos(angle), sin(angle)) * spread)
-	draw_colored_polygon(backdrop, Color(0.30, 0.56, 0.56, 0.21))
-	for line in range(1, 8):
-		var x := size.x * float(line) / 8.0
-		draw_line(Vector2(x, _stage_rect.position.y + 8),
-			Vector2(x, _stage_rect.end.y - 8), Color(0.70, 0.91, 0.83, 0.032), 1)
+	draw_texture_rect(BENCH_PRINT, _stage_rect, false)
 
 
 func _draw_impact() -> void:

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#87cab9" stop-opacity=".36"/><stop offset="1" stop-color="#87cab9" stop-opacity="0"/>
+    </radialGradient>
+    <g id="traces" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#91c9bc" stroke-width="2.5" opacity=".56">
+        <path d="M14 76h79l37 37h60M14 87h69l39 40h39M14 351h28l42-41h69"/>
+        <path d="M44 501v-58l33-33h45M55 501v-50l30-29h60"/>
+        <circle cx="195" cy="113" r="5"/><circle cx="165" cy="127" r="4"/>
+        <circle cx="158" cy="310" r="5"/><circle cx="126" cy="410" r="4"/><circle cx="150" cy="422" r="5"/>
+      </g>
+      <g stroke="#debb81" stroke-width="2" opacity=".5">
+        <path d="M20 207h30l18-18h33m-81 79h48l25-25h28"/>
+        <circle cx="104" cy="189" r="3"/><circle cx="124" cy="243" r="3"/>
+        <path d="M169 47h38m-27 6h27m-16 6h16"/>
+      </g>
+    </g>
+  </defs>
+  <ellipse cx="480" cy="286" rx="448" ry="249" fill="url(#glow)"/>
+  <use href="#traces"/><use href="#traces" transform="translate(960 540) rotate(180)"/>
+</svg>

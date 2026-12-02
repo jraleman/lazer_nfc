@@ -9,7 +9,7 @@ const Bot = preload("res://games/lazer_nfc/arena/memory_bot.gd")
 static func design() -> Dictionary:
 	return {
 		"paper": Color("e7f2d5"), "ink": Color("24515c"), "accent": Color("f29a78"),
-		"motif": "bubbles", "camera": Vector3(12, 11, -5),
+		"motif": "workbench", "camera": Vector3(12, 11, -5),
 		"photo": Rect2(-5, 310, 1034, 635),
 		"lettering": [
 			{"text": "LaZer", "at": Vector2(57, 217), "size": 228, "font": "round"},

@@ -52,6 +52,7 @@ static func framing_points() -> PackedVector3Array:
 		Vector3(-4.50, 2.65, 0.50), Vector3(-2.20, 2.65, 0.50),
 		Vector3(-0.20, 4.45, 1.22), Vector3(2.85, 4.45, 1.22),
 		Vector3(5.30, 2.25, -1.00),
+		Vector3(4.47, 3.05, -3.25),
 	])
 
 
@@ -250,9 +251,21 @@ static func _accessories(solid: MeshBuilder, inlay: MeshBuilder) -> void:
 	inlay.block(Vector3(4.31, 1.016, -2.312), Vector3(0.025, 0.085, 0.014), CREAM, 0.003)
 	for x: float in [3.15, 4.40]:
 		solid.block(Vector3(x, 0.48, -2.83), Vector3(0.19, 0.17, 0.51), INK)
+	# A ceramic tuning coil over the scope has no connection to the recall sequence.
+	var coil := Vector3(3.88, 1.42, -3.00)
+	solid.drum(coil + Vector3.UP * 0.60, 0.24, 0.24, 1.30, CREAM)
+	for turn in 5:
+		solid.washer(coil + Vector3.UP * (0.17 + turn * 0.22), 0.225, 0.47, 0.11, GOLD)
+	solid.pebble(coil + Vector3.UP * 1.37, Vector3(0.32, 0.27, 0.32), TEAL)
+	solid.rod(coil + Vector3(0, 1.35, 0), coil + Vector3(-0.75, 1.53, 0), 0.044, SILVER)
+	solid.rod(coil + Vector3(-0.75, 1.53, 0), coil + Vector3(-1.24, 1.12, 0), 0.044, SILVER)
 	# An open notebook and a pencil, not another screen competing with the recall.
 	solid.block(Vector3(-4.25, 0.49, 2.62), Vector3(1.90, 0.14, 1.15), TEAL)
 	solid.block(Vector3(-4.25, 0.579, 2.62), Vector3(1.71, 0.06, 1.01), CREAM, 0.02)
+	inlay.block(Vector3(-4.78, 0.615, 2.62), Vector3(0.018, 0.008, 0.9), CORAL, 0)
+	for loop in 5:
+		solid.washer(Vector3(-5.04, 0.64, 2.26 + loop * 0.18), 0.048, 0.078,
+			0.025, INK, front, 8)
 	for line in 4:
 		inlay.block(Vector3(-4.32, 0.615, 2.35 + line * 0.17),
 			Vector3(1.03 - (line % 2) * 0.24, 0.007, 0.022), SILVER, 0)
@@ -273,3 +286,14 @@ static func _accessories(solid: MeshBuilder, inlay: MeshBuilder) -> void:
 		Vector2(-0.16, 0.0), Vector2(-0.04, 0.12), Vector2(0.20, -0.14),
 		Vector2(0.14, -0.20), Vector2(-0.045, 0.01), Vector2(-0.10, -0.05),
 	]), 0.008, TEAL, Basis.from_euler(Vector3(-PI * 0.5, 0, 0)))
+	# An enamel meter bridges the fittings; its fixed needle never hints a recall colour.
+	var meter := Vector3(-1.76, 0.48, 2.92)
+	solid.block(meter, Vector3(1.42, 0.16, 0.92), TEAL, 0.06)
+	inlay.block(meter + Vector3.UP * 0.09, Vector3(1.24, 0.03, 0.73), CREAM, 0.015)
+	var pivot := meter + Vector3(0, 0.114, 0.24)
+	for tick in 9:
+		var angle := lerpf(-1.05, 1.05, tick / 8.0)
+		var ray := Vector3(sin(angle), 0, -cos(angle))
+		inlay.rod(pivot + ray * 0.44, pivot + ray * 0.55, 0.018, INK, 5)
+	inlay.rod(pivot, pivot + Vector3(-0.23, 0.005, -0.4), 0.025, TEAL, 6)
+	solid.drum(pivot + Vector3.UP * 0.018, 0.068, 0.055, 0.035, GOLD)
